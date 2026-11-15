@@ -5,9 +5,9 @@ description: Explore a raw product idea and identify decisions. Use when the use
 
 # Explore the idea
 
-1. Identify the users and the problem from the request and available evidence.
-2. State assumptions. Compare up to three distinct directions and their trade-offs.
-3. Select the smallest useful outcome within authorized scope. Ask only when a decision is required or missing information blocks progress.
-4. Record the outcome, users, constraints, assumptions, and open questions in the project context.
+1. Identify the users and problem from the request and available evidence.
+2. State assumptions. Compare three framing modes: **10-Star Expansion** (high-leverage delight at low cost), **Hold Scope** (complete the requested scope), and **Scope Cut** (fastest shippable spine).
+3. Select the best direction within authorized scope. Ask the user only when a consequential decision or missing fact blocks progress.
+4. Record the chosen mode, outcome, users, constraints, assumptions, and open questions in the project context.
 
-Do not invent approval or implement during idea exploration. Send the output to `audit-idea`. Advance only after `PASS: evidence`. At the stage change, hand `factory-spec` the goal, confirmed decisions, artifact paths, open questions, and next action. Continue to the next authorized stage without waiting for a new prompt. Do not pass the full conversation.
+Do not invent approval or write code during idea exploration. Send the output to `audit-idea`. Advance only after `PASS: evidence`. Pass `factory-spec` the goal, decisions, artifact paths, open questions, and next action.

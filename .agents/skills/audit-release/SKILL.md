@@ -5,7 +5,7 @@ description: Audit release readiness and production evidence. Use before a relea
 
 # Audit the release
 
-Before deployment, read the release summary and evidence. Check test results, security and privacy evidence or a justified not-applicable record, risks, rollback, and required approvals. Record approvals that are still pending. A pass means the release is ready for an approval decision, not that deployment is approved. Do not require production health evidence before deployment.
+Before deployment, read the release summary and evidence. Check test results, security and privacy evidence or a justified not-applicable record, state-gate and untangle records, risks, rollback, and pending approvals. A pass means the release is ready for an approval decision, not that the user approved deployment. Do not require production health evidence before deployment.
 
 After deployment, audit production health and the release outcome. Mark missing evidence.
 

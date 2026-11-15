@@ -1,15 +1,15 @@
 ---
 name: factory-architecture
-description: Define technical architecture and scale targets. Use after product scope is clear and before material technical decisions.
+description: Define technical architecture, Cloudflare service bindings, and scale targets. Use after product scope is clear.
 ---
 
 # Define the architecture
 
-1. Read the scope, relevant technical preferences, and affected systems. Record existing contracts and constraints.
-2. Identify expected users, peak concurrency, traffic, data volume, growth, availability, and budget. Mark unknown values. Do not invent targets.
-3. Model the domain, data ownership, state transitions, interfaces, and module boundaries. Identify invalid states and failure modes.
-4. Compare at least two materially different designs when the decision is non-trivial. Assess complexity, scale, cost, security, operations, and recovery. Prefer the smallest design that meets the requirements.
-5. Record the chosen design, alternatives, trade-offs, assumptions, limits, and evidence. State when the design must change.
-6. Obtain agreement for consequential decisions that block progress. Do not treat an assumption as a user decision.
+1. Read the scope, `taste/index.md`, and affected systems. Record existing contracts and constraints.
+2. List expected users, peak concurrency, traffic, data volume, growth, availability, and budget. Mark unknown values. Do not invent targets.
+3. Default to Cloudflare hosting unless the project specifies another platform. Load the `cloudflare` skill to select the simplest fit across Workers, static assets, D1, R2, KV, Queues, and Durable Objects, then load the matching service skill (`workers-best-practices`, `durable-objects`, `agents-sdk`, `frameworks-on-cloudflare`).
+4. Apply high-level principles: deep modules with narrow typed interfaces, explicit state machines, boundary input parsing, idempotent writes, and zero speculative abstraction.
+5. Include an ASCII data and state flow diagram plus a shadow-path matrix for `empty`, `invalid`, `timeout`, `conflict`, and `partial failure`.
+6. Compare at least two distinct designs for non-trivial choices. Record the chosen design, trade-offs, change triggers, and required user decisions.
 
-Do not install services or spend money. Send the output to `audit-architecture`. Advance only after `PASS: evidence`.
+Do not provision paid services or spend money without authorization. Send the output to `audit-architecture`. Advance only after `PASS: evidence`.

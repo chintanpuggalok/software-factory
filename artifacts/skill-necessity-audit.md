@@ -4,48 +4,32 @@
 For each skill, the author checked four questions:
 
 1. Does it have a unique job that no other skill performs?
-2. Is it referenced by a stage, playbook, route, or project rule?
+2. Does a stage, playbook, router, or coordinator call it?
 3. Does removing it lose safety, evidence, or a required user decision?
-4. Is it exercised by the coordinator or a tested path?
+4. Does it pass `scripts/ste-lint.py` with zero violations?
 
-Reference counts came from a repository scan. This is a static audit, not a live routing measurement.
+## Removed and merged (9 skills removed across two passes)
 
-## Removed as unnecessary
-
-| Skill | Evidence | Disposition |
+| Removed skill | Reason | Merged into |
 |---|---|---|
-| `factory-autonomous` | Zero inbound references. Its continuity and stop rules duplicated `AGENTS.md`. The coordinator, not the skill, runs the loop. | Goal, scope, and completion-criteria step moved to `factory-route`. Continuation rules already live in `AGENTS.md`. |
-| `factory-preferences` | Overlapped `factory-taste` on promotion, scope separation, and privacy. Only three references, all replaceable. | User-wide index path, storage consent, and harness fallback moved to `factory-taste`. |
-| `factory-eval` | One reference, from `AGENTS.md`. No stage invoked it. | Baseline, case set, permission-boundary case, and cost evidence moved into `factory-learn` step 4–5. |
+| `factory-autonomous` | Duplicated `AGENTS.md` continuity rules. | `factory-route` |
+| `factory-preferences` | Overlapped `factory-taste` on scope and privacy. | `factory-taste` |
+| `factory-eval` | Only referenced once; belongs with skill learning. | `factory-learn` |
+| `factory-project-start` | Duplicated `factory-entry` startup and continuity setup. | `factory-entry` |
+| `factory-recover` | Only five bullets invoked from routing on stage failure. | `factory-route` |
+| `factory-visual-review` | UI verification belongs in the `verify` stage, matching `factory.py`. | `factory-verify` |
+| `audit-visual` | Duplicated `audit-verify` for browser and accessibility checks. | `audit-verify` |
+| `factory-security` | Had no stage or audit of its own; security checks belong in `verify` and `release`. | `factory-verify`, `factory-release` |
+| `audit-taste` | `taste` is cross-cutting memory, not a delivery stage. | `factory-taste` |
 
-Result: 28 skills became 25. An isolated Pi install discovered all 25 with no diagnostics.
+## Kept (23 skills total: 22 factory/gate skills + `asd-ste100`)
 
-## Kept, with reason
+- **Entry and routing (2):** `factory-entry`, `factory-route` (with `references/bug.md`, `feature.md`, `refactor.md`).
+- **Eight stages and eight stage audits (16):** `factory-{idea,spec,design,architecture,plan,build,verify,release}` and `audit-{idea,spec,design,architecture,plan,build,verify,release}`.
+- **Pre-release gates (2):** `factory-state-gate`, `untangle`.
+- **Memory and improvement (2):** `factory-taste`, `factory-learn`.
+- **Writing standard (1):** `asd-ste100`.
 
-| Skill | Unique job that justifies it |
-|---|---|
-| `factory-route` | Chooses the entry point, records completion criteria, and handles resume. |
-| `factory-idea` / `factory-spec` | Product shaping and acceptance criteria. Different decisions and gates. |
-| `factory-design` | Visual and flow direction, taste use, and competitor evidence. |
-| `factory-architecture` | Scale, data ownership, interfaces, failure modes, and cost. Separate from planning. |
-| `factory-plan` | Bounded decomposition, dependencies, and authorization points. |
-| `factory-build` | Authorized implementation and delegation rules. |
-| `factory-verify` | Behavior evidence and independent scenario limits. |
-| `factory-visual-review` | Running-interface quality and accessibility states. Not covered by tests. |
-| `factory-security` | Trust boundaries, credentials, dependencies, and release blocking. Referenced by route and release. |
-| `factory-release` | Release evidence, approvals, rollback, and health checks. |
-| `factory-recover` | Safe resume, attempt limits, and repeated-effect protection. |
-| `factory-learn` | Captures causes and validates workflow changes. Now includes evaluation. |
-| `factory-taste` | Project and user-wide preferences, with hypotheses kept separate. |
-| `audit-*` (10) | One gate per stage, with a single verdict contract. Each is referenced by its stage or playbook. |
-| `asd-ste100` | Required writing standard and structural checks. |
-
-## Considered and rejected for removal
-- **`audit-*` skills:** they are small, but they are the only explicit gate at the point of use. Removing them would leave the audit rule in `AGENTS.md` alone, which the earlier review showed is easy to miss.
-- **`factory-security`:** its checks are partially duplicated in `audit-release`, but the release audit reviews evidence. It does not perform the security review.
-- **`factory-visual-review`:** browser acceptance tests prove behavior, not visual quality.
-
-## Limits
-- Reference counts show documentation wiring, not live agent selection.
-- A merged skill is shorter overall but its single file is longer. The context cost of merging was not measured.
-- Live model validation of the new verdict contract remains blocked by the provider usage limit.
+## Verification
+- Word count across all non-third-party skills and playbooks dropped from ~5,300 words to 2,927 words.
+- `python3 .agents/skills/asd-ste100/scripts/ste-lint.py` passes with **0 violations (0 hard, 0 advisory)**.

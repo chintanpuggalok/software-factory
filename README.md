@@ -55,7 +55,7 @@ Inside Pi, use one command:
 /factory A local checklist app for one person
 ```
 
-`/factory` creates the project state, plans the product, then builds and verifies a static prototype. Later runs restore the saved goal:
+`/factory` starts an agent turn that follows `factory-entry` through the authorized work. Later runs resume the conversation or saved goal:
 
 ```text
 /factory
@@ -96,15 +96,15 @@ Or give a goal when the project has none saved:
 /factory Improve checkout error handling
 ```
 
-`/factory` restores saved state and continues the next phase. `/factory-status` reports state without changing it. To work on an existing application, use the skills directly:
+`/factory` starts or resumes agent-led work in the existing project. `/factory-status` reports coordinator state without changing it. You can also use the skills directly:
 
 ```text
-/skill:factory-project-start
+/skill:factory-entry
 /skill:factory-route
 ```
 
-- `factory-project-start` reads the existing `AGENTS.md`, `CONTEXT.md`, `PLAN.md`, `decisions.md`, and linked docs. It creates only the files that are missing and does not reorganize your work.
-- `factory-route` selects the next step. Use it instead of forcing the full stage sequence.
+- `factory-entry` reads existing `AGENTS.md`, `CONTEXT.md`, `PLAN.md`, `decisions.md`, and `.factory/entry.json`, creates only missing continuity files, and starts or resumes work.
+- `factory-route` selects the next stage or playbook and recovers interrupted or failed stages.
 
 Use the skills for existing code:
 
@@ -113,7 +113,8 @@ Use the skills for existing code:
 | Fix a bug | `/skill:factory-route`, then the bug playbook and `factory-verify` |
 | Add a feature | `/skill:factory-route`, then the feature playbook |
 | Refactor | `/skill:factory-route`, then the refactor playbook |
-| Review a trust boundary | `/skill:factory-security` |
+| Review implicit states | `/skill:factory-state-gate` |
+| Untangle scope or release blockers | `/skill:untangle` |
 | Prepare a release | `/skill:factory-release` |
 
 The coordinator's `/factory build` generates a **single static HTML prototype** in `.factory-build/`. It does not modify an existing application or its dependencies. For an existing app, use the skills and your project's own tooling. The coordinator can still plan and record audits.
@@ -122,19 +123,18 @@ The coordinator's `/factory build` generates a **single static HTML prototype** 
 
 | Command | Use when |
 |---|---|
-| `/skill:factory-project-start` | Starting or resuming substantive product work |
-| `/skill:factory-route` | Work enters the factory, or earlier work resumes |
+| `/skill:factory-entry` | Starting or resuming a project with one call |
+| `/skill:factory-route` | Routing a task or recovering an interrupted or failed stage |
 | `/skill:factory-idea` | Shaping a raw idea |
 | `/skill:factory-spec` | Defining scope and acceptance criteria |
 | `/skill:factory-design` | Choosing a visual and interaction direction |
 | `/skill:factory-architecture` | Setting scale targets, interfaces, and failure modes |
 | `/skill:factory-plan` | Splitting complex work |
 | `/skill:factory-build` | Implementing an authorized change |
-| `/skill:factory-verify` | Proving behavior |
-| `/skill:factory-visual-review` | Checking a running interface |
-| `/skill:factory-security` | Reviewing a trust boundary |
-| `/skill:factory-release` | Preparing a release |
-| `/skill:factory-recover` | Resuming after interruption or failure |
+| `/skill:factory-verify` | Checking behavior, running UI, and trust boundaries |
+| `/skill:factory-state-gate` | Reviewing implicit state machines for UX, DX, and AX gains |
+| `/skill:untangle` | Turning overwhelm or a release knot into one next action |
+| `/skill:factory-release` | Preparing and verifying a release |
 | `/skill:factory-learn` | Capturing lessons and testing workflow changes |
 | `/skill:factory-taste` | Recording project or user-wide preferences |
 
@@ -150,13 +150,13 @@ The package registers a Pi extension. You do not run a CLI. `/factory` is the no
 
 | Command | What it does | Model calls |
 |---|---|---|
-| `/factory` | Show status and the next step. Resumes a saved goal | None |
-| `/factory <goal>` | Create or restore state, plan, then build and verify | Up to 13 |
+| `/factory` | Start an agent turn using the conversation or saved goal | Agent usage |
+| `/factory <goal>` | Start agent-led work through applicable stages and checks | Agent usage |
 | `/factory status` | Show the saved run, stage verdicts, and verification state | None |
 | `/factory plan <goal>` | Plan only, with one audit per stage | Up to 10 |
 | `/factory build` | Generate and verify one prototype from a passed plan | Up to 3 |
 | `/factory simulate <goal>` | Run the eight-stage simulation | None |
-| `/factory resume` | Repeat the last plan or build | Same as the last run |
+| `/factory resume` | Start an agent turn to resume work | Agent usage |
 | `/factory help` | Show this command list | None |
 
 Examples:
@@ -170,9 +170,9 @@ Examples:
 /factory build --acceptance-file=.factory/acceptance.json
 ```
 
-`/factory` with no goal restores the saved goal. `/factory plan` and `/factory build` ask for confirmation in the TUI. In print or automation mode they require `--yes`. `--runtime=pi|opencode` selects the execution adapter for planning and build calls; unknown values are rejected before any call. Confirmation is an attestation about spending. No dollar limit is enforced. Codex and Claude runtimes are not implemented.
+`/factory` without a goal uses the conversation or restores the saved goal. Agent-led runs require interactive Pi and use its current session and model. Print mode reports that it cannot run them. Their usage is not capped by this extension. `/factory plan` and `/factory build` ask for confirmation in the TUI. In print or automation mode they require `--yes`. `--runtime=pi|opencode` selects the execution adapter for planning and build calls; unknown values are rejected before any call. Confirmation is an attestation about spending. No dollar limit is enforced. Codex and Claude runtimes are not implemented.
 
-The extension writes only under the target project's `.factory/` and `.factory-build/` directories. It runs the bundled Python coordinator from the package, so it needs `python3`.
+The agent-led run can edit files in the target project within the authorized scope. The advanced coordinator uses the bundled Python script and needs `python3`. The widget uses a compact line on narrow terminals. Font size is controlled by the terminal or mobile app.
 
 ### Requirements
 

@@ -2,3 +2,6 @@ __pycache__/
 *.py[cod]
 .factory/
 .factory-build/build.lock
+
+**/node_modules/
+*.log
