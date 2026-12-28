@@ -1,0 +1,12 @@
+[Unit]
+Description=Muse A2A gateway (loopback)
+After=network.target
+
+[Service]
+WorkingDirectory=%h/workspace/a2a-agent
+ExecStart=%h/workspace/a2a-agent/scripts/run.sh
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

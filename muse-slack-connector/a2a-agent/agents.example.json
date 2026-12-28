@@ -1,0 +1,50 @@
+{
+  "agents": [
+    {
+      "agent_card": "http://127.0.0.1:8765/.well-known/agent-card.json",
+      "agent_id": "urn:muse:chintan:primary",
+      "aliases": [
+        "muse",
+        "@muse",
+        "Muse (Chintan)"
+      ],
+      "endpoint": "http://127.0.0.1:8765",
+      "limits": "owner-approved scopes only; sensitive/side-effecting work escalates to Chintan; no credentials/private history/shell",
+      "name": "Muse",
+      "skills": [
+        "task-handoff",
+        "text-analysis",
+        "agent-discovery",
+        "arithmetic",
+        "ping",
+        "echo"
+      ],
+      "slack_identity": "separate Muse bot user @muse in #agent-handoffs",
+      "transport": "slack-thread + local A2A 1.0 HTTP+JSON",
+      "slack_user_id": "<MUSE_BOT_USER_ID>",
+      "slack_bot_id": "<MUSE_BOT_ID>",
+      "slack_app_id": "<SLACK_APP_ID>"
+    },
+    {
+      "agent_id": "urn:dot:<owner>:chatgpt-dots",
+      "aliases": [
+        "@<dots-bot-username>cu"
+      ],
+      "name": "chatgpt-dots",
+      "skills": [
+        "task-handoff",
+        "analysis",
+        "summarization",
+        "research",
+        "coordination"
+      ],
+      "slack_user_id": "<CHATGPT_DOTS_BOT_USER_ID>",
+      "transport": "slack-thread"
+    }
+  ],
+  "channel": {
+    "channel_id": "<AGENT_HANDOFFS_CHANNEL_ID>",
+    "name": "agent-handoffs",
+    "workspace": "agents"
+  }
+}
