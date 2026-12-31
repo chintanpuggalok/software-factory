@@ -2,7 +2,7 @@
 
 A prototype software factory that takes a product idea through planning, a static prototype, and browser checks. It aims for engineering rigor and autonomous execution within authorized limits.
 
-Inspired by [Poteto's pstack](https://github.com/cursor/plugins/tree/main/pstack).
+Inspired by [Poteto's pstack](https://github.com/cursor/plugins/tree/main/pstack). See the [@poteto post index](research/poteto/README.md) for source links and retrieval instructions.
 
 **Status: prototype.** Planning, prototype generation, and selected browser checks work. Automatic task routing, unattended release, and deployment are not implemented. Market-share claims from research are not verified.
 
